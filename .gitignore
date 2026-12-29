@@ -7,3 +7,12 @@
 .DS_Store
 .vscode/
 .idea/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Private evaluation data never enters the repo
+/data/
+/runs/

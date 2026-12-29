@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t1",
+    "must": [
+      "notes/greenhouse.md"
+    ],
+    "ok": [
+      "notes/tomato-varieties.md"
+    ],
+    "none": false
+  },
+  {
+    "id": "t2",
+    "must": [],
+    "ok": [],
+    "none": true
+  },
+  {
+    "id": "t3",
+    "must": [
+      "notes/bike-service.md"
+    ],
+    "ok": [],
+    "none": false
+  }
+]

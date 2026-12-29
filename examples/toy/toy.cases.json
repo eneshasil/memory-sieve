@@ -1,0 +1,62 @@
+[
+  {
+    "id": "t1",
+    "message": "Did we decide to heat the greenhouse?",
+    "candidates": [
+      {
+        "n": 1,
+        "source": "notes/greenhouse.md",
+        "title": "Greenhouse build",
+        "text": "Polycarbonate roof, automatic vent opener. Decision: no heating in winter."
+      },
+      {
+        "n": 2,
+        "source": "notes/tomato-varieties.md",
+        "title": "Tomato varieties",
+        "text": "Sungold ripened first; Brandywine cracked after heavy rain."
+      },
+      {
+        "n": 3,
+        "source": "notes/bike-service.md",
+        "title": "Bike service log",
+        "text": "Chain replaced in March. Brake pads are due at the next service."
+      }
+    ]
+  },
+  {
+    "id": "t2",
+    "message": "ok do it",
+    "candidates": [
+      {
+        "n": 1,
+        "source": "notes/bike-service.md",
+        "title": "Bike service log",
+        "text": "Chain replaced in March. Brake pads are due at the next service."
+      },
+      {
+        "n": 2,
+        "source": "notes/greenhouse.md",
+        "title": "Greenhouse build",
+        "text": "Polycarbonate roof, automatic vent opener. Decision: no heating in winter."
+      }
+    ]
+  },
+  {
+    "id": "t3",
+    "message": "What needs replacing on my bike?",
+    "candidates": [
+      {
+        "n": 1,
+        "source": "notes/tomato-varieties.md",
+        "title": "Tomato varieties",
+        "text": "Sungold ripened first; Brandywine cracked after heavy rain."
+      },
+      {
+        "n": 2,
+        "source": "notes/bike-service.md",
+        "title": "Bike service log",
+        "text": "Chain replaced in March. Brake pads are due at the next service."
+      }
+    ]
+  }
+]

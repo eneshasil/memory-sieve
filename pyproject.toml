@@ -1,0 +1,16 @@
+[project]
+name = "memory-sieve"
+version = "0.1.0"
+description = "Claude picks which retrieved notes deserve to enter an agent's context."
+requires-python = ">=3.12"
+dependencies = ["anthropic"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
