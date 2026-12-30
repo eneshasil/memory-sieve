@@ -7,7 +7,8 @@ import pydantic
 
 from memory_sieve.data import Case
 
-TOP_K = 10
+TOP_K = 5
+TIMEOUT = 3  # seconds; past this the caller uses today's search
 
 INSTRUCTIONS = """\
 Bir kullanıcı asistanına mesaj yazdı. Arama, mesajla ilgili olabilecek numaralı notlar buldu.
@@ -43,7 +44,7 @@ def render(case: Case) -> str:
 
 
 def select(case: Case) -> list[int] | None:
-    client = anthropic.Anthropic(timeout=2, max_retries=0)
+    client = anthropic.Anthropic(timeout=TIMEOUT, max_retries=0)
 
     try:
         response = client.messages.parse(

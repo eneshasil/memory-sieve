@@ -47,9 +47,9 @@ def answer(text, stop_reason="end_turn"):
         ([3, 5], [3, 5]),
         ([5, 3, 3], [3, 5]),
         ([], []),  # Claude looked and no note is needed
-        ([3, 14], [3]),  # 14 is not a note
-        ([14], None),  # nothing usable left
-        ([0, 10, 11], [10]),  # 11 exists but was never shown
+        ([3, 99], [3]),  # 99 is not a note
+        ([99], None),  # nothing usable left
+        ([0, TOP_K, TOP_K + 1], [TOP_K]),  # the last one exists but was never shown
     ],
 )
 def test_select_keeps_only_numbers_claude_was_shown(monkeypatch, claude_said, expected):
