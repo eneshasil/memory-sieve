@@ -57,4 +57,11 @@ def select(case: Case) -> list[int] | None:
     except (anthropic.APIError, pydantic.ValidationError):
         return None
 
-    return response.parsed_output.selected
+    will_return = set(response.parsed_output.selected) & {c.n for c in case.top(TOP_K)}
+    if will_return == set():
+        if response.parsed_output.selected == []:
+            return []
+        else:
+            return None
+    else:
+        return sorted(will_return)
