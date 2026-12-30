@@ -1,16 +1,10 @@
 import json
 
-import anthropic
 import httpx2 as httpx
 import pytest
+from helpers import answer, fake_claude, make_case
 
-from memory_sieve.data import Candidate, Case
 from memory_sieve.select import TOP_K, render, select
-
-
-def make_case(count):
-    notes = (Candidate(n, f"notes/{n}.md", f"title-{n}-", f"body-{n}-") for n in range(1, count + 1))
-    return Case("x", "Did we decide to heat the greenhouse?", tuple(notes))
 
 
 def test_render_shows_the_message_and_each_numbered_note():
@@ -24,21 +18,6 @@ def test_render_stops_at_top_k():
     text = render(make_case(TOP_K + 1))
     assert f"title-{TOP_K}-" in text
     assert f"title-{TOP_K + 1}-" not in text
-
-
-def fake_claude(monkeypatch, reply):
-    """Route the SDK to `reply(request)` instead of the network."""
-    real = anthropic.Anthropic
-    client = anthropic.DefaultHttpxClient(transport=httpx.MockTransport(reply))
-    monkeypatch.setattr(anthropic, "Anthropic", lambda **kw: real(api_key="fake", http_client=client, **kw))
-
-
-def answer(text, stop_reason="end_turn"):
-    content = [{"type": "text", "text": text}] if text else []
-    body = {"id": "m", "type": "message", "role": "assistant", "model": "x", "content": content,
-            "stop_reason": stop_reason, "stop_sequence": None,
-            "usage": {"input_tokens": 1, "output_tokens": 1}}
-    return lambda request: httpx.Response(200, json=body)
 
 
 @pytest.mark.parametrize(
