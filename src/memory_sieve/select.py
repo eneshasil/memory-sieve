@@ -8,7 +8,7 @@ import pydantic
 from memory_sieve.data import Case
 
 TOP_K = 5
-TIMEOUT = 3  # seconds; past this the caller uses today's search
+TIMEOUT = 2.9  # seconds, for a 3-second target; past this the caller uses today's search
 
 INSTRUCTIONS = """\
 Bir kullanıcı asistanına mesaj yazdı. Arama, mesajla ilgili olabilecek numaralı notlar buldu.
