@@ -1,4 +1,4 @@
-"""Hızlı süzgeç: Claude küçük soruları cevaplar, kararı kod verir."""
+"""The fast sieve: Claude answers small questions, code makes the decision."""
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -43,15 +43,15 @@ class Topic:
 class Note:
     relation: Relation
 
-MISSING_LIMIT = 3  # bu kadar not çağrısı cevapsızsa aramanın sonucu kullanılır
+MISSING_LIMIT = 3  # with this many note answers lost, use the search result
 
 
 def decide(topic_clear: bool | None, relations: dict[int, Relation | None]) -> list[int] | None:
-    """Hangi notlar geçsin?
+    """Which notes pass?
 
-    topic_clear: "konu belli mi?" cevabı; None = cevap gelmedi.
-    relations: not numarası -> cevap, ör. {1: "alakasız", 2: None, 3: "yarayabilir"}
-    Dönen: geçen numaralar, [] = hiçbiri, None = aramanın sonucunu kullan.
+    topic_clear: is the topic clear? None = no answer came back.
+    relations: note number -> answer, e.g. {1: "alakasız", 2: None, 3: "yarayabilir"}
+    Returns the numbers that pass, [] for none, None to use the search result.
     """
     if topic_clear is False:
         return []
@@ -64,7 +64,7 @@ def decide(topic_clear: bool | None, relations: dict[int, Relation | None]) -> l
 
 
 def ask(client: anthropic.Anthropic, question: str, text: str, form: type):
-    """Tek küçük soru. Doldurulmuş form, cevap gelmezse None."""
+    """One small question. Returns the filled form, or None if no answer came back."""
     try:
         response = client.messages.parse(
             model="claude-haiku-5-5",
@@ -81,7 +81,7 @@ def ask(client: anthropic.Anthropic, question: str, text: str, form: type):
 
 
 def ask_all(case: Case) -> tuple[bool | None, dict[int, Relation | None]]:
-    """Konu sorusu ve not başına bir soru, hepsi aynı anda."""
+    """The topic question and one question per note, all at once."""
     client = anthropic.Anthropic(timeout=TIMEOUT, max_retries=0)
     message = f"Mesaj:\n{case.message}"
 

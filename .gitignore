@@ -1,9 +1,9 @@
-# Sırlar
+# Secrets
 .env
 .env.*
 !.env.example
 
-# İşletim sistemi / editör
+# OS / editor
 .DS_Store
 .vscode/
 .idea/

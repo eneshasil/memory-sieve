@@ -1,4 +1,4 @@
-"""Seçimler etiketlere göre ne kadar iyi?"""
+"""How good are the selections, judged by the labels?"""
 
 from dataclasses import dataclass
 
@@ -7,17 +7,17 @@ from memory_sieve.data import Case, Label
 
 @dataclass(frozen=True)
 class Score:
-    must_hit: int  # esas notu gelen mesaj
-    must_total: int  # esas notu olan mesaj
-    noise: int  # gelen ilgisiz not
-    empty_broken: int  # boş kalmalıydı, not geldi
-    empty_total: int  # boş kalması gereken mesaj
+    must_hit: int  # messages that got a note they needed
+    must_total: int  # messages that need a note
+    noise: int  # irrelevant notes delivered
+    empty_broken: int  # messages that needed no note but got one
+    empty_total: int  # messages that need no note
 
 
 def score(
     cases: list[Case], labels: dict[str, Label], selections: dict[str, list[int]]
 ) -> Score:
-    """selections: mesaj id -> seçilen aday numaraları, ör. {"t1": [1, 3], "t3": []}"""
+    """selections: message id -> selected candidate numbers, e.g. {"t1": [1, 3], "t3": []}"""
     must_hit = must_total = noise = empty_broken = empty_total = 0
 
     for case in cases:
