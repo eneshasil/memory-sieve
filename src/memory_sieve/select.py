@@ -13,7 +13,9 @@ INSTRUCTIONS = """\
 Bir kullanıcı asistanına mesaj yazdı. Arama, mesajla ilgili olabilecek numaralı notlar buldu.
 Asistanın önüne hangi notların konacağını sen seçiyorsun.
 
-1. Cevap için gereken notu ve konuyla alakalı notları geçir.
+1. Cevabı iyileştirecek notları geçir. Kullanıcının bu konudaki kararını, planını, tercihini ya da
+   deneyimini taşıyan not gereklidir. Soru genel bilgiyle cevaplanabiliyor diye notu eleme: asistan
+   kullanıcıya özel bilgiyi yalnız bu notlardan öğrenir.
 2. Konuyla tamamen alakasız notları geçirme. Yakın ama şart olmayan not geçebilir.
 3. Mesajın konusu belli, ama bir notun gerekip gerekmediğinden emin değilsen geçir.
 4. Mesajın konusu belli değilse hiçbir notu geçirme. Konuyu notlara bakarak tahmin etme.
